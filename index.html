@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Calculator - Week 8</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="calculator-container">
+        <header class="calculator-header">
+            <h1>JavaScript Calculator</h1>
+            <div class="theme-selector">
+                <label for="theme">Choose Theme:</label>
+                <select id="theme" onchange="changeTheme(this.value)">
+                    <option value="palette1">Palette 1 - Professional</option>
+                    <option value="palette2">Palette 2 - Pastel</option>
+                    <option value="palette3">Palette 3 - Bold</option>
+                </select>
+            </div>
+        </header>
+
+        <div class="calculator" id="calculator">
+            <!-- Display -->
+            <div class="display">
+                <div class="previous-operand" id="previous-operand"></div>
+                <div class="current-operand" id="current-operand">0</div>
+            </div>
+
+            <!-- Calculator Buttons -->
+            <div class="buttons-grid">
+                <button class="btn btn-clear span-two" data-action="clear">AC</button>
+                <button class="btn btn-delete" data-action="delete">DEL</button>
+                <button class="btn btn-operation" data-operation="÷">÷</button>
+                
+                <button class="btn btn-number" data-number="1">1</button>
+                <button class="btn btn-number" data-number="2">2</button>
+                <button class="btn btn-number" data-number="3">3</button>
+                <button class="btn btn-operation" data-operation="*">×</button>
+                
+                <button class="btn btn-number" data-number="4">4</button>
+                <button class="btn btn-number" data-number="5">5</button>
+                <button class="btn btn-number" data-number="6">6</button>
+                <button class="btn btn-operation" data-operation="-">−</button>
+                
+                <button class="btn btn-number" data-number="7">7</button>
+                <button class="btn btn-number" data-number="8">8</button>
+                <button class="btn btn-number" data-number="9">9</button>
+                <button class="btn btn-operation" data-operation="+">+</button>
+                
+                <button class="btn btn-number" data-number="0">0</button>
+                <button class="btn btn-number" data-number=".">.</button>
+                <button class="btn btn-equals span-two" data-action="equals">=</button>
+            </div>
+        </div>
+
+        <!--<div class="calculator-features">
+            <h3>Features:</h3>
+            <ul>
+                <li>Basic arithmetic operations (+, -, ×, ÷)</li>
+                <li>Clear (AC) and Delete (DEL) functions</li>
+                <li>Decimal point support</li>
+                <li>Keyboard support</li>
+                <li>Error handling</li>
+                <li>3 different color themes</li>
+            </ul>
+        </div>
+    </div>-->
+
+    <script src="js/calculator.js"></script>
+</body>
+</html>

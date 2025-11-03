@@ -1,0 +1,280 @@
+/* ===== CSS Variables for Color Palettes ===== */
+:root {
+    /* Palette 1 - Professional */
+    --palette1-primary: #8ECAE6;
+    --palette1-secondary: #219EBC;
+    --palette1-dark: #023047;
+    --palette1-accent1: #FFB703;
+    --palette1-accent2: #FB8500;
+
+    /* Palette 2 - Pastel */
+    --palette2-primary: #FDC5F5;
+    --palette2-secondary: #F7AEF8;
+    --palette2-dark: #B388EB;
+    --palette2-accent1: #8093F1;
+    --palette2-accent2: #72DDF7;
+
+    /* Palette 3 - Bold */
+    --palette3-primary: #EDAE49;
+    --palette3-secondary: #D1495B;
+    --palette3-dark: #00798C;
+    --palette3-accent1: #30638E;
+    --palette3-accent2: #003D5B;
+
+    /* Default to Palette 1 */
+    --primary: var(--palette1-primary);
+    --secondary: var(--palette1-secondary);
+    --dark: var(--palette1-dark);
+    --accent1: var(--palette1-accent1);
+    --accent2: var(--palette1-accent2);
+}
+
+/* Palette 1 Theme */
+.theme-palette1 {
+    --primary: var(--palette1-primary);
+    --secondary: var(--palette1-secondary);
+    --dark: var(--palette1-dark);
+    --accent1: var(--palette1-accent1);
+    --accent2: var(--palette1-accent2);
+}
+
+/* Palette 2 Theme */
+.theme-palette2 {
+    --primary: var(--palette2-primary);
+    --secondary: var(--palette2-secondary);
+    --dark: var(--palette2-dark);
+    --accent1: var(--palette2-accent1);
+    --accent2: var(--palette2-accent2);
+}
+
+/* Palette 3 Theme */
+.theme-palette3 {
+    --primary: var(--palette3-primary);
+    --secondary: var(--palette3-secondary);
+    --dark: var(--palette3-dark);
+    --accent1: var(--palette3-accent1);
+    --accent2: var(--palette3-accent2);
+}
+
+/* ===== Base Styles ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    transition: all 0.3s ease;
+}
+
+.calculator-container {
+    max-width: 400px;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(10px);
+}
+
+.calculator-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.calculator-header h1 {
+    color: var(--dark);
+    margin-bottom: 1rem;
+    font-size: 1.8rem;
+}
+
+.theme-selector {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.theme-selector label {
+    color: var(--dark);
+    font-weight: 600;
+}
+
+.theme-selector select {
+    padding: 0.5rem;
+    border: 2px solid var(--primary);
+    border-radius: 8px;
+    background: white;
+    color: var(--dark);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* ===== Calculator Styles ===== */
+.calculator {
+    background: var(--dark);
+    border-radius: 15px;
+    padding: 1.5rem;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.display {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+    text-align: right;
+    min-height: 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.previous-operand {
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 1rem;
+    min-height: 1.2rem;
+}
+
+.current-operand {
+    color: white;
+    font-size: 2rem;
+    font-weight: bold;
+    word-wrap: break-word;
+    word-break: break-all;
+}
+
+.buttons-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.8rem;
+}
+
+.btn {
+    padding: 1rem;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: white;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-number {
+    background: var(--primary);
+}
+
+.btn-number:hover {
+    background: color-mix(in srgb, var(--primary) 80%, white 20%);
+}
+
+.btn-operation {
+    background: var(--secondary);
+}
+
+.btn-operation:hover {
+    background: color-mix(in srgb, var(--secondary) 80%, white 20%);
+}
+
+.btn-clear {
+    background: var(--accent2);
+}
+
+.btn-clear:hover {
+    background: color-mix(in srgb, var(--accent2) 80%, white 20%);
+}
+
+.btn-delete {
+    background: var(--accent1);
+}
+
+.btn-delete:hover {
+    background: color-mix(in srgb, var(--accent1) 80%, white 20%);
+}
+
+.btn-equals {
+    background: var(--accent1);
+}
+
+.btn-equals:hover {
+    background: color-mix(in srgb, var(--accent1) 80%, white 20%);
+}
+
+.span-two {
+    grid-column: span 2;
+}
+
+/* ===== Features Section ===== */
+.calculator-features {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background: var(--primary);
+    border-radius: 15px;
+    color: var(--dark);
+}
+
+.calculator-features h3 {
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.calculator-features ul {
+    list-style: none;
+}
+
+.calculator-features li {
+    padding: 0.3rem 0;
+    font-weight: 500;
+}
+
+/* ===== Responsive Design ===== */
+@media (max-width: 480px) {
+    .calculator-container {
+        padding: 1rem;
+    }
+    
+    .calculator {
+        padding: 1rem;
+    }
+    
+    .btn {
+        padding: 0.8rem;
+        font-size: 1rem;
+    }
+    
+    .current-operand {
+        font-size: 1.5rem;
+    }
+    
+    .calculator-header h1 {
+        font-size: 1.5rem;
+    }
+}
+
+/* Animation for button press */
+@keyframes buttonPress {
+    0% { transform: scale(1); }
+    50% { transform: scale(0.95); }
+    100% { transform: scale(1); }
+}
+
+.btn.pressed {
+    animation: buttonPress 0.1s ease;
+}
